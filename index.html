@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ViralAI</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0b14;--panel:#191426;--purple:#9b5cff;--muted:#b8aec8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29134a 0,#0d0b14 48%);color:#fff;font:16px system-ui,-apple-system,sans-serif;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:24px 18px 48px}.brand{font-size:30px;font-weight:900;letter-spacing:-1px}.brand span{color:#bd8cff}.tag{color:var(--muted);margin:2px 0 24px}.hero{padding:24px;border:1px solid #49346b;border-radius:24px;background:linear-gradient(135deg,#25143c,#171222)}h1{font-size:28px;line-height:1.15;margin:0 0 10px}p{color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.tool,button{border:0;border-radius:15px;padding:16px;background:#281c3b;color:white;font:inherit;font-weight:700;cursor:pointer}.tool{text-align:left;border:1px solid #49346b;min-height:100px}.tool b{display:block;font-size:17px;margin-bottom:6px}.tool small{color:#c9bbdc;font-weight:400}.panel{background:var(--panel);border:1px solid #392b50;border-radius:20px;padding:18px;margin-top:16px}label{display:block;margin:14px 0 7px;font-weight:650}input,select{width:100%;padding:13px;border:1px solid #514064;border-radius:12px;background:#100d18;color:#fff;font:inherit}button.primary{background:linear-gradient(90deg,#8b45e8,#bb65ee);width:100%;margin-top:16px}.result{white-space:pre-wrap;background:#100d18;border:1px solid #514064;border-radius:12px;padding:14px;margin-top:14px;min-height:60px;color:#f4eaff}.back{background:transparent;color:#d9baff;padding:8px 0}.note{font-size:12px;color:#a99bb9;margin-top:20px}.hidden{display:none}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body><main class="wrap">
+<div class="brand">Viral<span>AI</span></div><div class="tag">Create. Share. Grow.</div>
+<section id="home"><div class="hero"><h1>Tu próxima idea puede empezar aquí.</h1><p>Herramientas para preparar contenido para tus redes sociales.</p></div>
+<div class="grid">
+<button class="tool" onclick="openTool('IdeasAI')"><b>💡 IdeasAI</b><small>Ideas para publicaciones</small></button>
+<button class="tool" onclick="openTool('CaptionAI')"><b>✍️ CaptionAI</b><small>Descripciones y hashtags</small></button>
+<button class="tool" onclick="openTool('ScriptAI')"><b>🎬 ScriptAI</b><small>Guiones para vídeos</small></button>
+<button class="tool" onclick="openTool('ImageAI')"><b>🖼️ ImageAI</b><small>Conceptos para imágenes</small></button>
+<button class="tool" onclick="openTool('VideoAI')"><b>📹 VideoAI</b><small>Conceptos para vídeos</small></button>
+<button class="tool" onclick="openTool('TrendAI')"><b>📈 TrendAI</b><small>Ideas para explorar tendencias</small></button>
+</div></section>
+<section id="workspace" class="panel hidden"><button class="back" onclick="goHome()">← Volver</button><h2 id="toolTitle">Herramienta</h2><p id="toolDesc">Cuéntame qué contenido quieres crear.</p>
+<label for="topic">¿De qué trata tu publicación?</label><input id="topic" placeholder="Ej.: moda, fútbol, videojuegos...">
+<label for="network">Red social</label><select id="network"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Pinterest</option><option>Otra</option></select>
+<label for="language">Idioma</label><select id="language"><option>Español</option><option>English</option><option>Français</option><option>Português</option><option>Otro</option></select>
+<button class="primary" onclick="generate()">Crear ejemplo</button><div id="result" class="result hidden"></div><p class="note">Versión inicial: los resultados son ejemplos de demostración. La conexión con una IA real y las tendencias en directo se añadirá más adelante.</p>
+</section>
+<p class="note">ViralAI · Create. Share. Grow.</p>
+</main>
+<script>
+let current='IdeasAI';
+const descriptions={IdeasAI:'Encuentra ideas para tu próximo contenido.',CaptionAI:'Prepara una descripción y hashtags.',ScriptAI:'Organiza un guion breve para un vídeo.',ImageAI:'Imagina el concepto visual de una imagen.',VideoAI:'Diseña una idea para un vídeo.',TrendAI:'Explora un enfoque para contenido de actualidad.'};
+function openTool(name){current=name;document.getElementById('home').classList.add('hidden');document.getElementById('workspace').classList.remove('hidden');document.getElementById('toolTitle').textContent=name;document.getElementById('toolDesc').textContent=descriptions[name];document.getElementById('result').classList.add('hidden');document.getElementById('topic').value='';}
+function goHome(){document.getElementById('workspace').classList.add('hidden');document.getElementById('home').classList.remove('hidden');}
+function generate(){const topic=document.getElementById('topic').value.trim()||'tu tema';const network=document.getElementById('network').value;const lang=document.getElementById('language').value;let out='';
+if(current==='IdeasAI')out='3 ideas para '+topic+':\n1. Comparte un consejo útil.\n2. Cuenta una experiencia personal.\n3. Haz una lista de tus favoritos.';
+if(current==='CaptionAI')out='Un poco de '+topic+' ✨\n¿Qué opinas? Cuéntamelo abajo.\n#'+topic.replace(/[^\p{L}\p{N}]/gu,'')+' #ParaTi #Contenido';
+if(current==='ScriptAI')out='GUION PARA '+network+'\nInicio: presenta '+topic+'.\nDesarrollo: comparte 3 puntos interesantes.\nFinal: invita a comentar y seguir la cuenta.';
+if(current==='ImageAI')out='Concepto visual: una composición moderna sobre '+topic+', con iluminación llamativa, fondo limpio y un título corto.';
+if(current==='VideoAI')out='Idea de vídeo: empieza con una pregunta sobre '+topic+', muestra tres momentos rápidos y termina con una conclusión.';
+if(current==='TrendAI')out='Idea para explorar: crea una versión propia de un formato popular relacionado con '+topic+'. Comprueba las tendencias actuales dentro de '+network+' antes de publicarlo.';
+document.getElementById('result').textContent=out+'\n\nIdioma seleccionado: '+lang+' · Plataforma: '+network+'\n\nEjemplo de demostración';document.getElementById('result').classList.remove('hidden');}
+</script></body></html>
